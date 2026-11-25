@@ -1,6 +1,9 @@
+
+import { API_URL } from '../api.js'
+
 const getInventory = async () => {
   try {
-    const res = await fetch('/api/inventario')
+    const res = await fetch(`${API_URL}/api/inventario`)
     const data = await res.json()
     return data.data ?? []
   } catch (error) {
@@ -11,7 +14,7 @@ const getInventory = async () => {
 
 const createProduct = async (producto) => {
   try {
-    const res = await fetch('/api/inventario', {
+    const res = await fetch(`${API_URL}/api/inventario`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -29,7 +32,7 @@ const createProduct = async (producto) => {
 
 const editProduct = async (id, producto) => {
   try {
-    const res = await fetch(`/api/inventario/${id}`, {
+    const res = await fetch(`${API_URL}/api/inventario/${id}`, {
       method: 'PUT',
       headers: {
         'Content-Type': 'application/json',
@@ -47,7 +50,7 @@ const editProduct = async (id, producto) => {
 
 const deleteProduct = async (id) => {
   try {
-    const res = await fetch(`/api/inventario/${id}`, { method: 'DELETE' })
+    const res = await fetch(`${API_URL}/api/inventario/${id}`, { method: 'DELETE' })
     const data = await res.json()
     if (!res.ok) throw new Error(data.message || 'Error al eliminar el producto')
     return data
@@ -59,7 +62,7 @@ const deleteProduct = async (id) => {
 
 const updateInventoryStock = async (id, cambio) => {
   try {
-    const res = await fetch('/api/inventario/stock', {
+    const res = await fetch(`${API_URL}/api/inventario/stock`, {
       method: 'PUT',
       headers: {
         'Content-Type': 'application/json',
@@ -76,3 +79,4 @@ const updateInventoryStock = async (id, cambio) => {
 }
 
 export { getInventory, createProduct, editProduct, deleteProduct, updateInventoryStock }
+

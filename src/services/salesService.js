@@ -1,6 +1,9 @@
+
+import { API_URL } from '../api.js'
+
 const getSales = async () => {
   try {
-    const res = await fetch('/api/ventas')
+    const res = await fetch(`${API_URL}/api/ventas`)
     const data = await res.json()
     return data.ventas ?? []
   } catch (error) {
@@ -11,7 +14,7 @@ const getSales = async () => {
 
 const getOrders = async () => {
   try {
-    const res = await fetch('/api/pedidos')
+    const res = await fetch(`${API_URL}/api/pedidos`)
     const data = await res.json()
     return data.pedidos ?? []
   } catch (error) {
@@ -22,7 +25,7 @@ const getOrders = async () => {
 
 const createSale = async (saleData) => {
   try {
-    const res = await fetch('/api/ventas', {
+    const res = await fetch(`${API_URL}/api/ventas`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -39,7 +42,7 @@ const createSale = async (saleData) => {
 
 const deleteSale = async (id) => {
   try {
-    const res = await fetch(`/api/ventas/${id}`, { method: 'DELETE' })
+    const res = await fetch(`${API_URL}/api/ventas/${id}`, { method: 'DELETE' })
     const data = await res.json()
     if (!res.ok) throw new Error(data.message || 'Error al eliminar la venta')
     return data
@@ -50,3 +53,4 @@ const deleteSale = async (id) => {
 }
 
 export { getSales, getOrders, createSale, deleteSale }
+

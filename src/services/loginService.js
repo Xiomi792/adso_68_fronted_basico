@@ -1,6 +1,9 @@
+
+import { API_URL } from '../api.js'
+
 const login = async (usuario, clave) => {
     try {
-        const res = await fetch('/api/login', {
+        const res = await fetch(`${API_URL}/api/login`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
