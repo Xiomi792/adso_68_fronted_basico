@@ -1,25 +1,24 @@
+
 import { useState } from 'react'
 import { register } from '../services/registerService.js'
 
-const Register = ({ onSuccess, onLoginClick }) => {
-  const [usuarioRegistro, setUsuarioRegistro] = useState('')
+const Register = ({ onLoginClick }) => {
+  const [nombre, setNombre] = useState('')
+  const [correo, setCorreo] = useState('')
   const [claveRegistro, setClaveRegistro] = useState('')
   const [mensajeRegistro, setMensajeRegistro] = useState('')
-
-  const shouldContinue = (message = '') => {
-    const normalized = String(message).toLowerCase()
-    return !(normalized.includes('error') || normalized.includes('ya existe') || normalized.includes('fallo'))
-  }
 
   const onSubmitRegistro = async (e) => {
     e.preventDefault()
 
-    const data = await register(usuarioRegistro, claveRegistro)
+    const data = await register(
+      nombre.trim(),
+      correo.trim().toLowerCase(),
+      claveRegistro
+    )
+
     setMensajeRegistro(data.message)
 
-    if (shouldContinue(data.message)) {
-      onSuccess?.()
-    }
   }
 
   return (
@@ -31,14 +30,28 @@ const Register = ({ onSuccess, onLoginClick }) => {
 
       <form className="auth-form" onSubmit={onSubmitRegistro}>
         <label>
-          Usuario
+          Nombre completo
           <input
             type="text"
-            name="usuario"
-            id="usuario"
-            placeholder="Usuario"
-            value={usuarioRegistro}
-            onChange={(e) => setUsuarioRegistro(e.target.value)}
+            name="nombre"
+            id="nombre"
+            placeholder="Nombre completo"
+            value={nombre}
+            onChange={(e) => setNombre(e.target.value)}
+            required
+          />
+        </label>
+
+        <label>
+          Correo electrónico
+          <input
+            type="email"
+            name="correo"
+            id="correo"
+            placeholder="Correo electrónico"
+            value={correo}
+            onChange={(e) => setCorreo(e.target.value)}
+            required
           />
         </label>
 
@@ -48,9 +61,11 @@ const Register = ({ onSuccess, onLoginClick }) => {
             type="password"
             name="clave"
             id="clave"
-            placeholder="Contraseña"
+            placeholder="Mínimo 8 caracteres"
             value={claveRegistro}
             onChange={(e) => setClaveRegistro(e.target.value)}
+            minLength={8}
+            required
           />
         </label>
 
@@ -69,3 +84,4 @@ const Register = ({ onSuccess, onLoginClick }) => {
 }
 
 export { Register }
+

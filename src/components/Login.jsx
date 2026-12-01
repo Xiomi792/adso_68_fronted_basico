@@ -2,43 +2,44 @@ import { useState } from 'react'
 import { login } from '../services/loginService.js'
 
 const Login = ({ onSuccess, onRegisterClick }) => {
-  const [usuario, setUsuario] = useState('')
+  const [correo, setCorreo] = useState('')
   const [clave, setClave] = useState('')
   const [mensaje, setMensaje] = useState('')
-
-  const shouldContinue = (message = '') => {
-    const normalized = String(message).toLowerCase()
-    return !(normalized.includes('error') || normalized.includes('incorrect') || normalized.includes('no existe'))
-  }
 
   const onSubmit = async (e) => {
     e.preventDefault()
 
-    const data = await login(usuario, clave)
+    const data = await login(
+      correo.trim().toLowerCase(),
+      clave
+    )
+
     setMensaje(data.message)
 
-    if (shouldContinue(data.message)) {
-      onSuccess?.()
+    // Si el backend devuelve un token, el inicio de sesión fue exitoso
+    if (data.token) {
+      onSuccess?.(data.usuario, data.token)
     }
   }
 
   return (
     <div className="auth-card">
       <div className="auth-header">
-        <p className="eyebrow">Bienvenido</p>
+        <p className="eyebrow">Sistema de Gestión para Gimnasio</p>
         <h2>Iniciar sesión</h2>
       </div>
 
       <form className="auth-form" onSubmit={onSubmit}>
         <label>
-          Usuario
+          Correo electrónico
           <input
-            type="text"
-            name="usuario"
-            id="usuario"
-            placeholder="Usuario"
-            value={usuario}
-            onChange={(e) => setUsuario(e.target.value)}
+            type="email"
+            name="correo"
+            id="correo"
+            placeholder="Correo electrónico"
+            value={correo}
+            onChange={(e) => setCorreo(e.target.value)}
+            required
           />
         </label>
 
@@ -51,6 +52,7 @@ const Login = ({ onSuccess, onRegisterClick }) => {
             placeholder="Contraseña"
             value={clave}
             onChange={(e) => setClave(e.target.value)}
+            required
           />
         </label>
 
@@ -61,7 +63,11 @@ const Login = ({ onSuccess, onRegisterClick }) => {
 
       <p className="auth-message">{mensaje}</p>
 
-      <button type="button" className="link-button" onClick={onRegisterClick}>
+      <button
+        type="button"
+        className="link-button"
+        onClick={onRegisterClick}
+      >
         ¿No tienes cuenta? Regístrate
       </button>
     </div>
